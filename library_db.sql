@@ -1,0 +1,47 @@
+-- Drop table if already exists
+DROP TABLE IF EXISTS books;
+
+-- Create table
+CREATE TABLE books (
+    book_id SERIAL PRIMARY KEY,
+    title VARCHAR(255),
+    author VARCHAR(255),
+    year_published INT,
+    isAvailable BOOLEAN,
+    price NUMERIC(10,2),
+    publication VARCHAR(255)
+);
+
+-- Insert sample data with updated book names
+INSERT INTO books (title, author, year_published, isAvailable, price, publication) VALUES
+('Journey Through Time', 'Lena Carter', 1999, TRUE, 499.00, 'ABC'),
+('The Steel Frontier', 'Victor Hale', 1949, TRUE, 300.00, 'XYZ'),
+('Visions of the Future', 'Diana Brooks', 2020, TRUE, 750.00, 'XYZ'),
+('Mists of the Unknown', 'Marcus Gray', 2019, FALSE, 550.00, 'XYZ'),
+('Voices Unheard', 'Eva Dalton', 2018, TRUE, 600.00, 'Penguin'),
+('Winning with Simplicity', 'Nathan Reid', 2018, TRUE, 599.00, 'Random House'),
+('Return to Innocence', 'Isabel Monroe', 2018, TRUE, 720.00, 'ABC'),
+('Wonder Unplugged', 'Colin Frost', 2011, TRUE, 680.00, 'Harper'),
+('Mech Dreams', 'Sophie Lang', 2016, FALSE, 640.00, 'Harper'),
+('Soul Searchers', 'Felix Romero', 1988, TRUE, 400.00, 'XYZ'),
+('Cloudwalkers', 'Noah Sinclair', 2003, TRUE, 510.00, 'XYZ'),
+('The Willow’s Lament', 'Grace Holloway', 1960, FALSE, 450.00, 'ABC'),
+('Ashes and Ink', 'Julian Marks', 2005, TRUE, 580.00, 'XYZ'),
+('The Desert Oracle', 'Miles Carrington', 1965, TRUE, 350.00, 'SciFi'),
+('Bridges Between Worlds', 'Amelia Drake', 2020, TRUE, 520.00, 'XYZ');
+
+-- Select all books published after 2000
+SELECT * FROM books WHERE year_published > 2000;
+
+-- Select books with a price less than 599.00, ordered by price in descending order
+SELECT * FROM books WHERE price < 599.00 ORDER BY price DESC;
+
+-- Select the top 3 most expensive books
+SELECT * FROM books ORDER BY price DESC LIMIT 3;
+
+-- Select 2 books, skipping the first 2, ordered by publication_year in descending order
+SELECT * FROM books ORDER BY year_published DESC OFFSET 2 LIMIT 2;
+
+-- Select all books of the publication “XYZ” ordered alphabetically by title
+SELECT * FROM books WHERE publication = 'XYZ' ORDER BY title;
+
